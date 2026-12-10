@@ -1,28 +1,12 @@
 'use client';
 
 import React from 'react';
+import { ACTIVE_SOCIAL_LINKS } from '../../content/social';
 
 interface TopBarProps {
   onHowToRegister: () => void;
   onStudent: () => void;
 }
-
-interface SocialLink {
-  label: string;
-  /** Si está vacío el ícono no se muestra (falta la URL de la cuenta). */
-  href: string;
-  /** Ícono blanco de 16 px exportado de Figma ("Red social"). */
-  icon: string;
-}
-
-// Orden del diseño (Figma · "Redes sociales"): Instagram, Facebook, X, YouTube
-const SOCIAL_LINKS: SocialLink[] = [
-  { label: 'Instagram', href: 'https://www.instagram.com/cpcesfe1', icon: '/images/header/red-instagram.svg' },
-  { label: 'Facebook', href: 'https://www.facebook.com/cpcesfe1', icon: '/images/header/red-facebook.svg' },
-  // TODO: completar con la URL de la cuenta de X del Consejo para que aparezca el ícono.
-  { label: 'X', href: '', icon: '/images/header/red-x.svg' },
-  { label: 'YouTube', href: 'https://www.youtube.com/@cpcesfe1', icon: '/images/header/red-youtube.svg' },
-];
 
 /**
  * Barra superior del encabezado (Figma · "Barra superior"): accesos "¿Cómo matricularte?" y
@@ -37,14 +21,15 @@ export function TopBar({ onHowToRegister, onStudent }: TopBarProps) {
           <button type="button" className="vanguard-topbar-link" onClick={onHowToRegister}>
             ¿Cómo matricularte?
           </button>
+          {/* En celulares no va (Figma mobile: solo "¿Cómo matricularte?" y "Software") */}
           <span className="vanguard-topbar-divider" aria-hidden="true" />
-          <button type="button" className="vanguard-topbar-link" onClick={onStudent}>
+          <button type="button" className="vanguard-topbar-link vanguard-topbar-link--student" onClick={onStudent}>
             ¿Sos estudiante?
           </button>
         </div>
 
         <ul className="vanguard-topbar-social" aria-label="Redes sociales del Consejo">
-          {SOCIAL_LINKS.filter((social) => social.href).map((social) => (
+          {ACTIVE_SOCIAL_LINKS.map((social) => (
             <li key={social.label}>
               <a
                 href={social.href}
@@ -67,7 +52,7 @@ export function TopBar({ onHowToRegister, onStudent }: TopBarProps) {
           className="vanguard-topbar-cta"
           aria-label="Software profesional"
         >
-          {/* En mobile se muestra la versión corta para que entren los dos accesos de la izquierda */}
+          {/* En mobile se muestra la versión corta del diseño ("Software") */}
           <span className="vanguard-topbar-cta-full">Software profesional</span>
           <span className="vanguard-topbar-cta-short" aria-hidden="true">
             Software

@@ -205,8 +205,9 @@ export default function EventsAgenda() {
       <div className="events-container">
         {/* "Encabezado" */}
         <div className="events-header">
+          {/* Si no entra en una línea, corta como en el diseño mobile: "Capacitación / y eventos" */}
           <h2 id="agenda-eventos-title" className="events-title">
-            Capacitación y eventos
+            Capacitación <span className="events-title-nowrap">y eventos</span>
           </h2>
 
           {/* "Filtro por categoría" */}

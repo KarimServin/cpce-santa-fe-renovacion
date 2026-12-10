@@ -38,6 +38,11 @@ const PROFILE_LABELS: Record<ProfileId, string> = {
   'publico-general': 'Público general y empresas',
 };
 
+// Rótulos cortos del diseño mobile (Figma "CPCE1_Web_Fase3"), para que los chips entren en dos filas
+const PROFILE_SHORT_LABELS: Partial<Record<ProfileId, string>> = {
+  'publico-general': 'Público gral. / empresas',
+};
+
 const PROFILE_ORDER: ProfileId[] = [
   'matriculado',
   'quiero-matricularme',
@@ -237,15 +242,27 @@ export default function FrequentTools() {
             </span>
             {PROFILE_ORDER.map((id) => {
               const active = id === profileId;
+              const shortLabel = PROFILE_SHORT_LABELS[id];
               return (
                 <button
                   key={id}
                   type="button"
                   className={`frequent-tools-chip${active ? ' frequent-tools-chip--active' : ''}`}
                   aria-pressed={active}
+                  // Con rótulo corto, el nombre accesible es siempre el completo
+                  aria-label={shortLabel ? PROFILE_LABELS[id] : undefined}
                   onClick={() => setProfileId(id)}
                 >
-                  {PROFILE_LABELS[id]}
+                  {shortLabel ? (
+                    <>
+                      <span className="frequent-tools-chip-full">{PROFILE_LABELS[id]}</span>
+                      <span className="frequent-tools-chip-short" aria-hidden="true">
+                        {shortLabel}
+                      </span>
+                    </>
+                  ) : (
+                    PROFILE_LABELS[id]
+                  )}
                 </button>
               );
             })}

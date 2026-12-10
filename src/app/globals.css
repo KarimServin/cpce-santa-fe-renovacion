@@ -11,6 +11,9 @@
 /* 3. Hero institucional (Aurora, buscador command palette y panel actualidad) */
 @import '../styles/hero.css';
 
+/* 3.0. Acceso a sitios externos (DSS y Caja debajo del héroe, solo en celulares) */
+@import '../styles/external-sites.css';
+
 /* 3.1. Agenda y Eventos (Carrusel de vanguardia) */
 @import '../styles/events-agenda.css';
 

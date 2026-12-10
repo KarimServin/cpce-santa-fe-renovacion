@@ -1,12 +1,17 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useModal } from '../context/ModalContext';
+import { ACTIVE_SOCIAL_LINKS } from '../content/social';
+import { useMediaQuery, MOBILE_QUERY } from '../hooks/useMediaQuery';
 
 /*
   Pie de página (Figma · "Pie de página", 1440 × 380): fondo azul oscuro con las esquinas
   superiores redondeadas, cuatro columnas ("Seguinos", "Navegación", "Sitios", "Contacto") y
   el "Pie inferior" con el copyright y los enlaces legales.
+
+  En celulares (Figma "CPCE1_Web_Fase3" · Home mobile) todo va centrado y "Navegación",
+  "Sitios" y "Contacto" son desplegables (Contacto arranca abierto).
 */
 
 /*
@@ -54,15 +59,9 @@ const LEGAL_ITEMS: FooterItem[] = [
   { label: 'Denuncias', toast: 'Denuncia por Ejercicio Ilegal' },
 ];
 
-// "Redes sociales". X no tiene URL conocida todavía: se muestra cuando se cargue `href`.
-const SOCIAL_NETWORKS: { name: string; icon: string; href: string | null }[] = [
-  { name: 'Instagram', icon: '/images/footer/red-instagram.svg', href: 'https://www.instagram.com/cpcesfe1' },
-  { name: 'Facebook', icon: '/images/footer/red-facebook.svg', href: 'https://www.facebook.com/cpcesfe1' },
-  { name: 'X', icon: '/images/footer/red-x.svg', href: null },
-  { name: 'YouTube', icon: '/images/footer/red-youtube.svg', href: 'https://www.youtube.com/@cpcesfe1' },
-];
-
 const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=San+Lorenzo+1849,+Santa+Fe,+Argentina';
+
+type FooterSectionId = 'navegacion' | 'sitios' | 'contacto';
 
 function NewTabHint() {
   return <span className="footer-sr-only"> (abre en una pestaña nueva)</span>;
@@ -71,6 +70,40 @@ function NewTabHint() {
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const { openDialog, showToast } = useModal();
+  const isMobile = useMediaQuery(MOBILE_QUERY);
+  const [openSections, setOpenSections] = useState<Record<FooterSectionId, boolean>>({
+    navegacion: false,
+    sitios: false,
+    contacto: true,
+  });
+
+  // Título de columna; en celulares es el botón que despliega la lista
+  const renderHeading = (id: FooterSectionId, label: string) => (
+    <h2 className="footer-heading" id={`footer-${id}`}>
+      {isMobile ? (
+        <button
+          type="button"
+          className="footer-heading-toggle"
+          aria-expanded={openSections[id]}
+          aria-controls={`footer-${id}-list`}
+          onClick={() => setOpenSections((current) => ({ ...current, [id]: !current[id] }))}
+        >
+          {label}
+          <img
+            src="/images/header/icono-chevron-activo.svg"
+            alt=""
+            width={16}
+            height={16}
+            className="footer-heading-chevron"
+          />
+        </button>
+      ) : (
+        label
+      )}
+    </h2>
+  );
+
+  const isHidden = (id: FooterSectionId) => isMobile && !openSections[id];
 
   const renderItem = (item: FooterItem) => {
     const content = (
@@ -143,14 +176,14 @@ export default function Footer() {
                 Seguinos
               </h2>
               <ul className="footer-social" aria-labelledby="footer-seguinos">
-                {SOCIAL_NETWORKS.filter((network) => network.href).map((network) => (
-                  <li key={network.name}>
+                {ACTIVE_SOCIAL_LINKS.map((network) => (
+                  <li key={network.label}>
                     <a
-                      href={network.href!}
+                      href={network.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="footer-social-link"
-                      aria-label={`${network.name} del CPCE (abre en una pestaña nueva)`}
+                      aria-label={`${network.label} del CPCE (abre en una pestaña nueva)`}
                     >
                       <img src={network.icon} alt="" width={16} height={16} />
                     </a>
@@ -162,10 +195,8 @@ export default function Footer() {
 
           {/* "Navegación" */}
           <nav className="footer-col" aria-labelledby="footer-navegacion">
-            <h2 className="footer-heading" id="footer-navegacion">
-              Navegación
-            </h2>
-            <ul className="footer-links">
+            {renderHeading('navegacion', 'Navegación')}
+            <ul className="footer-links" id="footer-navegacion-list" hidden={isHidden('navegacion')}>
               {NAV_ITEMS.map((item) => (
                 <li key={item.label}>{renderItem(item)}</li>
               ))}
@@ -174,10 +205,8 @@ export default function Footer() {
 
           {/* "Sitios" */}
           <nav className="footer-col" aria-labelledby="footer-sitios">
-            <h2 className="footer-heading" id="footer-sitios">
-              Sitios
-            </h2>
-            <ul className="footer-links">
+            {renderHeading('sitios', 'Sitios')}
+            <ul className="footer-links" id="footer-sitios-list" hidden={isHidden('sitios')}>
               {SITE_ITEMS.map((item) => (
                 <li key={item.label}>{renderItem(item)}</li>
               ))}
@@ -186,10 +215,8 @@ export default function Footer() {
 
           {/* "Contacto" */}
           <div className="footer-col">
-            <h2 className="footer-heading" id="footer-contacto">
-              Contacto
-            </h2>
-            <address className="footer-contact">
+            {renderHeading('contacto', 'Contacto')}
+            <address className="footer-contact" id="footer-contacto-list" hidden={isHidden('contacto')}>
               <ul className="footer-links" aria-labelledby="footer-contacto">
                 <li>
                   <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="footer-link">

@@ -265,13 +265,6 @@
   transition: height var(--vanguard-header-transition);
 }
 
-/* Versión reducida (solo emblema) para pantallas muy angostas */
-.vanguard-brand-emblem-only {
-  display: none;
-  height: 40px;
-  width: auto;
-}
-
 /* Utilidades Nivel 1 */
 .vanguard-level-1-utilities {
   display: flex;
@@ -1453,6 +1446,111 @@
   }
 }
 
+/* "Seguinos" al pie del menú en pantallas angostas: Lato Bold 12/16 en mayúsculas y las redes
+   en gris (los íconos blancos se usan como máscara) */
+.site-menu-social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 28px 28px 32px;
+}
+
+.site-menu-social-label {
+  margin: 0;
+  color: var(--cpce-azul-base);
+  font-family: var(--font-sistema);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.72px;
+  text-transform: uppercase;
+}
+
+.site-menu-social-list {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-menu-social-list > li {
+  display: flex;
+}
+
+.site-menu-social-link {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+}
+
+/* Área táctil más grande sin mover los íconos */
+.site-menu-social-link::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+
+.site-menu-social-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-color: var(--neutro-500);
+  -webkit-mask: var(--icon) no-repeat center / 16px 16px;
+  mask: var(--icon) no-repeat center / 16px 16px;
+  transition: background-color 0.15s ease;
+}
+
+.site-menu-social-link:hover .site-menu-social-icon {
+  background-color: var(--cpce-azul-acento);
+}
+
+.site-menu-social-link:focus-visible {
+  outline: 2px solid var(--cpce-azul-acento);
+  outline-offset: 4px;
+}
+
+/* Celulares (Figma mobile · "Menú"): el panel cuelga del encabezado a todo el ancho, sin
+   bordes redondeados ni fondo gris (el encabezado y la página siguen a la vista). Ítems de
+   44 px; el abierto toma el fondo gris 50 con el texto en azul acento y sus grupos llevan el
+   rótulo en azul base. */
+@media (max-width: 640px) {
+  .site-menu-backdrop {
+    background: transparent;
+  }
+  .site-menu-layer .vanguard-header-container {
+    padding: 0;
+  }
+  .site-menu-panel {
+    border-radius: 0;
+    box-shadow: var(--sombra-vertical);
+    animation-name: siteMenuFade;
+  }
+  .site-menu-sections {
+    gap: 0;
+    padding: 0 var(--vanguard-gutter);
+  }
+  .site-menu-section-btn--active {
+    color: var(--cpce-azul-acento);
+  }
+  .site-menu-accordion {
+    padding: 18px 16px 16px 32px;
+  }
+  .site-menu-groups {
+    gap: 16px;
+  }
+  .site-menu-group-label {
+    color: var(--cpce-azul-base);
+  }
+  .site-menu-social {
+    padding: 40px calc(var(--vanguard-gutter) + 16px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vanguard-header,
   .vanguard-topbar,
@@ -1534,32 +1632,21 @@
   }
 }
 
+/* ── CELULARES — Figma "CPCE1_Web_Fase3" · Home mobile (390 px) ──
+   Barra superior con "¿Cómo matricularte?" y "Software"; barra blanca de 120 px con el botón
+   de menú a la izquierda y el logo completo (220 × 64). DSS y Caja salen del encabezado y
+   pasan a la sección "Acceso a sitios externos", debajo del héroe. */
 @media (max-width: 640px) {
   :root {
-    --vanguard-mainbar-h: 72px;
-  }
-  .vanguard-header-container {
-    padding-left: 12px;
-    padding-right: 12px;
+    --vanguard-mainbar-h: 120px;
   }
   .vanguard-topbar-inner {
-    gap: 8px;
-    padding: 0 12px;
+    gap: 12px;
   }
-  .vanguard-topbar-social {
+  .vanguard-topbar-social,
+  .vanguard-topbar-divider,
+  .vanguard-topbar-link--student {
     display: none;
-  }
-  /* Mobile: entran los dos accesos de la izquierda + el botón con su texto corto */
-  .vanguard-topbar-left {
-    gap: 8px;
-  }
-  .vanguard-topbar-link,
-  .vanguard-topbar-cta {
-    font-size: 11px;
-    letter-spacing: 0.3px;
-  }
-  .vanguard-topbar-cta {
-    padding: 4px 12px;
   }
   .vanguard-topbar-cta-full {
     display: none;
@@ -1567,57 +1654,21 @@
   .vanguard-topbar-cta-short {
     display: inline;
   }
-  .vanguard-unified-bar {
-    gap: 8px;
-  }
-  /* Mobile: logo + DSS/Caja a la izquierda y menú a la derecha */
+  .vanguard-unified-bar,
   .vanguard-bar-left {
-    display: contents;
-  }
-  .vanguard-bar-left .vanguard-brand {
-    order: 1;
-  }
-  .vanguard-brand-logo {
-    height: 40px;
+    gap: 24px;
   }
   .vanguard-bar-right {
-    order: 2;
-    flex-shrink: 1;
-    margin-right: auto;
-    min-width: 0;
+    display: none;
   }
-  .vanguard-glass-hamburger {
-    order: 3;
-  }
-  .vanguard-institutions {
-    gap: 6px;
-  }
-  .vanguard-institution {
-    padding: 6px 16px 6px 7px;
-    border-radius: 10px;
-  }
-  .vanguard-institution-logo {
-    height: 30px;
-  }
-  /* La Caja se recorta a su árbol (el árbol ocupa el 36 % del ancho del logo) */
-  .vanguard-institution-logo--caja {
-    width: 37px;
-    object-fit: cover;
-    object-position: left center;
-  }
-  .vanguard-institution-arrow {
-    top: 3px;
-    right: 3px;
-    width: 10px;
-    height: 10px;
+  .vanguard-brand-logo {
+    height: 64px;
   }
 }
 
-@media (max-width: 440px) {
-  .vanguard-brand-logo {
-    display: none;
-  }
-  .vanguard-brand-emblem-only {
-    display: block;
+/* Teléfonos de 320 px: menos aire entre el botón y el logo para que entre entero */
+@media (max-width: 340px) {
+  .vanguard-bar-left {
+    gap: 16px;
   }
 }

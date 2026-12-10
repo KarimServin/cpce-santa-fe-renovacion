@@ -311,34 +311,45 @@
   }
 }
 
+/* Celulares — Figma "CPCE1_Web_Fase3" · Home mobile (390 px): banda de 550 px, título
+   Lato ExtraBold 32/40, buscador a todo el ancho (botón de 48 px), atajos más compactos y el
+   aviso destacado en una sola línea, cortado con puntos suspensivos. */
 @media (max-width: 640px) {
   .hero-band {
-    min-height: 440px;
-    padding: 32px 0;
+    min-height: 550px;
   }
-  .hero-center {
-    gap: 22px;
+  .hero-content-wrap {
+    padding: 0 var(--vanguard-gutter);
   }
   .hero-center-title {
-    font-size: 30px;
-    line-height: 38px;
+    font-size: 32px;
+    line-height: 40px;
   }
-  .hero-center-search {
-    height: 52px;
-    padding-left: 18px;
-  }
-  /* 16 px evita que iOS haga zoom al enfocar el campo */
+  /* El campo queda en 16 px: con menos, iOS hace zoom al enfocarlo */
   .hero-center-submit {
     width: auto;
-    height: 44px;
-    padding: 0 18px;
+    padding: 0 20px;
+  }
+  .hero-suggestion-chip {
+    padding: 2px 10px;
+    line-height: 19px;
+  }
+  /* Orden del diseño mobile: Trámites frecuentes, Cursos, Normas, Resoluciones */
+  .hero-suggestion-chip:nth-child(2) {
+    order: 2;
+  }
+  .hero-suggestion-chip:nth-child(3) {
+    order: 3;
+  }
+  .hero-suggestion-chip:nth-child(4) {
+    order: 1;
   }
   .hero-notice {
-    gap: 12px;
-    padding: 8px 18px;
+    width: 100%;
   }
   .hero-notice-text {
-    font-size: 14px;
-    line-height: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }

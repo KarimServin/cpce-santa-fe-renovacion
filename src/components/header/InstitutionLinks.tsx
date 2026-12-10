@@ -7,7 +7,7 @@ interface InstitutionLinksProps {
   onSelectWithoutLink: (label: string) => void;
 }
 
-interface Institution {
+export interface Institution {
   id: 'dss' | 'caja';
   name: string;
   description: string;
@@ -34,7 +34,8 @@ const CAJA_WIDTHS = [102, 122, 143, 150, 190, 204, 245, 286, 299, 381, 428, 571]
 const srcSetFor = (name: string, widths: number[]) =>
   widths.map((w) => `/images/header/logo-${name}-${w}.png ${w}w`).join(', ');
 
-const INSTITUTIONS: Institution[] = [
+/** También los usa la sección mobile "Acceso a sitios externos" (ExternalSites). */
+export const INSTITUTIONS: Institution[] = [
   {
     id: 'dss',
     name: 'DSS',

@@ -297,46 +297,88 @@
   }
 }
 
-/* Mobile: una sola columna */
+/* Pie con el botón "Ver todas las novedades": solo en celulares */
+.news-footer {
+  display: none;
+}
+
+/* Celulares — Figma "CPCE1_Web_Fase3" · Home mobile (390 px): título 36/44, las cinco
+   novedades iguales (imagen de 180 px de alto, etiqueta celeste y título) separadas 48 px
+   dentro de la grilla blanca, y el botón chico centrado debajo. */
 @media (max-width: 640px) {
   .news-band {
-    padding: 32px 0 40px;
+    padding: 60px 0 0;
   }
 
   .news-header {
-    margin-bottom: 24px;
+    margin-bottom: 32px;
+  }
+
+  .news-header .news-all-btn {
+    display: none;
   }
 
   .news-title {
-    font-size: 32px;
-    line-height: 40px;
-  }
-
-  .news-all-btn {
-    padding: 10px 20px;
+    font-size: 36px;
+    line-height: 44px;
   }
 
   .news-grid {
-    gap: 28px;
-    padding: 16px;
-    border-radius: 28px;
+    gap: 48px;
+    padding: 16px 16px 48px;
+    border-radius: 32px;
   }
 
   .news-column {
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
+    gap: 48px;
+  }
+
+  /* La tarjeta grande se ve como las demás */
+  .news-card--featured .news-card-media {
+    aspect-ratio: auto;
+  }
+
+  .news-card-media {
+    aspect-ratio: auto;
+    height: 180px;
+  }
+
+  .news-card-crop {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
   }
 
   .news-card--featured .news-card-title {
-    font-size: 20px;
-    line-height: 28px;
+    font-size: 18px;
+    line-height: 24px;
+    font-feature-settings: normal;
   }
 
+  .news-card-date,
   .news-card-summary {
-    -webkit-line-clamp: 3;
+    display: none;
   }
 
-  .news-card-meta {
-    flex-wrap: wrap;
+  /* "Etiqueta de tema" mobile: fondo celeste claro con el texto en azul acento */
+  .news-card-tag {
+    background: #d6e7fc;
+    color: var(--cpce-azul-acento);
+  }
+
+  .news-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+  }
+
+  /* Botón chico: Texto/Cuerpo chico 14/20 */
+  .news-all-btn--small {
+    gap: 10px;
+    padding: 5px 16px;
+    font-size: 14px;
+    letter-spacing: 0.14px;
   }
 }

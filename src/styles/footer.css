@@ -235,32 +235,87 @@
   }
 }
 
-/* ── MOBILE: todo en una columna ── */
-@media (max-width: 640px) {
-  .footer {
-    border-radius: 28px 28px 0 0;
-  }
+/* Listas plegadas del acordeón mobile (el display de .footer-links pisaría al atributo hidden) */
+.footer-links[hidden],
+.footer-contact[hidden] {
+  display: none;
+}
 
+/* Título desplegable (solo en celulares): texto + chevron azul acento que gira al abrir */
+.footer-heading-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.footer-heading-chevron {
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.footer-heading-toggle[aria-expanded='true'] .footer-heading-chevron {
+  transform: rotate(90deg);
+}
+
+/* ── CELULARES — Figma "CPCE1_Web_Fase3" · Home mobile (390 px) ──
+   Todo centrado en una columna: logo, "Seguinos" con las redes, los desplegables
+   "Navegación", "Sitios" y "Contacto", y al final los enlaces legales sobre el copyright. */
+@media (max-width: 640px) {
   .footer-inner {
-    padding: 40px var(--vanguard-gutter) 32px;
-    gap: 32px;
+    padding: 32px var(--vanguard-gutter) 48px;
+    gap: 48px;
+    text-align: center;
   }
 
   .footer-columns {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 36px;
+  }
+
+  .footer-col {
+    align-items: center;
   }
 
   .footer-col--brand {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 32px;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 12px;
+  }
+
+  .footer-follow,
+  .footer-links {
+    align-items: center;
+  }
+
+  .footer-link {
+    text-align: center;
   }
 
   .footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .footer-copy {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-heading-chevron {
+    transition: none;
   }
 }
 

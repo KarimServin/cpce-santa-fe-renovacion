@@ -9,6 +9,9 @@ import Image from 'next/image';
  *
  * Cada tarjeta es entera clicable: el enlace va en el título y se estira sobre la tarjeta
  * (así el nombre accesible del enlace es solo el título).
+ *
+ * En celulares (Figma "CPCE1_Web_Fase3" · Home mobile) las cinco tarjetas son iguales, en una
+ * columna dentro de la grilla blanca, sin fecha ni resumen, y el botón va debajo.
  */
 
 interface NewsItem {
@@ -102,7 +105,7 @@ function NewsCard({ item, featured = false }: NewsCardProps) {
               src={item.image}
               alt={item.alt}
               fill
-              sizes="(max-width: 1023px) 120vw, 760px"
+              sizes="(max-width: 640px) 100vw, (max-width: 1023px) 120vw, 760px"
               className="news-card-img"
             />
           </div>
@@ -148,7 +151,7 @@ export default function News() {
           <h2 id="novedades-title" className="news-title">
             Novedades
           </h2>
-          {/* "Botón · Pastilla · Ver todas las novedades" */}
+          {/* "Botón · Pastilla · Ver todas las novedades" (en celulares va debajo de la grilla) */}
           <a className="news-all-btn" href={NOTICIAS_URL} target="_blank" rel="noopener noreferrer">
             <span>Ver todas las novedades</span>
             <span aria-hidden="true">→</span>
@@ -165,6 +168,14 @@ export default function News() {
               <NewsCard key={item.id} item={item} />
             ))}
           </div>
+        </div>
+
+        {/* Celulares (Figma mobile): el botón va centrado debajo de la grilla, más chico */}
+        <div className="news-footer">
+          <a className="news-all-btn news-all-btn--small" href={NOTICIAS_URL} target="_blank" rel="noopener noreferrer">
+            <span>Ver todas las novedades</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>

@@ -453,19 +453,15 @@
   }
 }
 
+/* Celulares — Figma "CPCE1_Web_Fase3" · Home mobile: el título conserva el H1 de 40/48 */
 @media (max-width: 640px) {
   .institucional-inner {
     padding-top: 48px;
-    padding-bottom: 48px;
+    padding-bottom: 36px;
   }
 
   .institucional-texto {
     gap: 20px;
-  }
-
-  .institucional-titulo {
-    font-size: 32px;
-    line-height: 40px;
   }
 
   .institucional-row {

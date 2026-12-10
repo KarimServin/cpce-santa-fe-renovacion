@@ -354,42 +354,56 @@
   }
 }
 
+/* Rótulo corto del chip: solo en celulares */
+.frequent-tools-chip-short {
+  display: none;
+}
+
+/* Celulares — Figma "CPCE1_Web_Fase3" · Home mobile (390 px): título 36/44 en dos líneas,
+   chips sueltos (sin la píldora gris) alineados a la izquierda en dos filas y tarjetas de
+   148 px: entran dos y asoma la tercera. */
 @media (max-width: 640px) {
   .frequent-tools-band {
-    padding: 44px 0 40px;
+    padding: 72px 0 40px;
   }
-  .frequent-tools-inner {
-    gap: 24px;
-  }
-  .frequent-tools-header {
-    gap: 14px;
-  }
-  /* 28 px para que el título entre en una línea desde 360 px */
   .frequent-tools-title {
-    font-size: 28px;
-    line-height: 36px;
+    font-size: 36px;
+    line-height: 44px;
   }
   .frequent-tools-filter-wrap {
+    justify-content: flex-start;
     padding-top: 0;
   }
-  /* Chips algo más compactos: el filtro queda en dos filas a 375 px */
   .frequent-tools-filter {
-    column-gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 0 0 0 6px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
   }
-  .frequent-tools-filter-label,
-  .frequent-tools-chip {
-    font-size: 13px;
-    letter-spacing: 0.13px;
+  .frequent-tools-filter::after {
+    display: none;
   }
-  .frequent-tools-chip {
-    padding: 4px 8px;
+  .frequent-tools-filter-label {
+    padding-left: 0;
   }
-  /* Dos tarjetas por vista */
-  .frequent-tools-track {
-    gap: 12px;
+  /* Sin la píldora de fondo, los chips blancos se separan del fondo con una sombra suave */
+  .frequent-tools-chip:not(.frequent-tools-chip--active) {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  }
+  .frequent-tools-chip-full {
+    display: none;
+  }
+  .frequent-tools-chip-short {
+    display: inline;
   }
   .frequent-tools-item {
-    flex-basis: calc((100% - 12px) / 2);
+    flex: 0 0 148px;
+  }
+  .frequent-tools-arrows {
+    margin-top: 8px;
   }
   /* Auroras más chicas para que no tiñan toda la banda angosta */
   .frequent-tools-aurora {

@@ -3,9 +3,16 @@
 import React, { useState } from 'react';
 import HeroBand from './HeroBand';
 import { useModal } from '../context/ModalContext';
+import { useMediaQuery, MOBILE_QUERY } from '../hooks/useMediaQuery';
 
-// Atajos de búsqueda del diseño (Figma · "Héroe · Sin márgenes" › "Buscador/Atajos de búsqueda")
+// Atajos de búsqueda del diseño (Figma · "Héroe · Sin márgenes" › "Buscador/Atajos de búsqueda").
+// En celulares el diseño los ordena distinto (Trámites frecuentes, Cursos, Normas, Resoluciones):
+// se reacomodan con CSS para no cambiar el HTML entre servidor y cliente.
 const SUGGESTED_SEARCHES = ['Trámites frecuentes', 'Normas', 'Resoluciones', 'Cursos'];
+
+// Texto de ayuda del buscador; en celulares va la versión corta del diseño mobile
+const PLACEHOLDER = 'Buscar trámites, normas, resoluciones o cursos';
+const PLACEHOLDER_MOBILE = 'Buscar trámites, normas, etc…';
 
 // Aviso destacado debajo del buscador (Figma · "Aviso destacado")
 const FEATURED_NOTICE = 'Campaña de donación voluntaria de sangre';
@@ -13,6 +20,7 @@ const FEATURED_NOTICE = 'Campaña de donación voluntaria de sangre';
 export default function Hero() {
   const { showToast } = useModal();
   const [searchTerm, setSearchTerm] = useState('');
+  const isMobile = useMediaQuery(MOBILE_QUERY);
 
   const runSearch = (term: string) => {
     const query = term.trim();
@@ -45,7 +53,7 @@ export default function Hero() {
                 id="hero-search-input"
                 type="text"
                 className="hero-center-input"
-                placeholder="Buscar trámites, normas, resoluciones o cursos"
+                placeholder={isMobile ? PLACEHOLDER_MOBILE : PLACEHOLDER}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 aria-label="Buscar en el portal"

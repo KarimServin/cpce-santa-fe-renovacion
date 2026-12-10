@@ -81,6 +81,11 @@
   color: var(--cpce-azul-base);
 }
 
+/* Corte de línea del diseño mobile: "Capacitación / y eventos" */
+.events-title-nowrap {
+  white-space: nowrap;
+}
+
 /* "Filtro por categoría" */
 .events-filters {
   display: flex;
@@ -267,6 +272,13 @@
   letter-spacing: inherit;
   text-align: left;
   cursor: pointer;
+  /* El botón es un bloque atómico: el recorte a dos líneas del título tiene que ir acá
+     (en la tarjeta angosta de celulares algunos títulos ocupan tres) */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 
 .events-card-trigger::after {
@@ -634,32 +646,80 @@
   }
 }
 
+/* Celulares — Figma "CPCE1_Web_Fase3" · Home mobile (390 px): título 36/44 en dos líneas,
+   filtros de 28 px con el activo en celeste claro, tarjetas de 220 px (foto de 150 px, fecha
+   en azul acento y etiqueta celeste) y, en el pie, las flechas a la izquierda con el botón
+   chico centrado debajo. */
 @media (max-width: 640px) {
   .events-container {
-    padding-top: 48px;
-    padding-bottom: 56px;
-    gap: 20px;
+    padding-top: 36px;
+    padding-bottom: 28px;
   }
 
   .events-title {
-    font-size: 30px;
-    line-height: 36px;
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .events-filters {
+    row-gap: 12px;
+  }
+
+  .events-chip {
+    height: 28px;
+  }
+
+  .events-chip--active {
+    background: #d6e7fc;
+    color: var(--cpce-azul-acento);
   }
 
   .events-card {
-    flex-basis: min(300px, 82vw);
-    width: min(300px, 82vw);
+    flex-basis: 220px;
+    width: 220px;
+    padding-bottom: 20px;
+    border-radius: 24px;
   }
 
-  /* Pie apilado: flechas y debajo el botón, ambos centrados */
+  .events-card-trigger::after {
+    border-radius: 24px;
+  }
+
+  .events-card-photo {
+    height: 150px;
+    border-radius: 16px;
+  }
+
+  .events-card-tag {
+    background: #d6e7fc;
+    color: var(--cpce-azul-acento);
+  }
+
+  .events-card-date {
+    background: var(--cpce-azul-acento);
+    color: var(--cpce-blanco);
+  }
+
+  .events-card-date--base {
+    background: var(--cpce-azul-base);
+    color: var(--cpce-blanco);
+  }
+
+  /* Pie apilado: flechas a la izquierda y debajo el botón centrado */
   .events-footer {
     flex-direction: column;
+    align-items: stretch;
     gap: 20px;
   }
 
   .events-calendar-btn {
     position: static;
+    align-self: center;
     transform: none;
+    gap: 10px;
+    padding: 5px 16px;
+    font-size: 14px;
+    letter-spacing: 0.14px;
   }
 
   /* Halos más chicos para que no tiñan toda la pantalla */
@@ -695,13 +755,3 @@
   }
 }
 
-/* Chips más compactos para que los cuatro entren en una línea a 375 px */
-@media (max-width: 420px) {
-  .events-filters {
-    gap: 6px;
-  }
-
-  .events-chip {
-    padding: 4px 8px;
-  }
-}

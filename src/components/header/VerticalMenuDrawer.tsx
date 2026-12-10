@@ -4,6 +4,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { SITE_MENU, MenuLink } from '../../content/menu';
+import { ACTIVE_SOCIAL_LINKS } from '../../content/social';
 
 interface VerticalMenuDrawerProps {
   isOpen: boolean;
@@ -29,7 +30,8 @@ const MOBILE_QUERY = '(max-width: 1023px)';
  * incluido el encabezado; encima quedan solo el "Botón · Cerrar" (círculo azul con una X, en
  * el lugar del botón de menú) y el panel blanco de 920 px con radio 42 bajo el encabezado,
  * con la lista de secciones a la izquierda (280 px) y el contenido de la sección activa a la
- * derecha (640 px). En pantallas angostas las secciones se despliegan como acordeón.
+ * derecha (640 px). En pantallas angostas las secciones se despliegan como acordeón y al pie
+ * van las redes ("Seguinos"); en celulares el panel cuelga del encabezado a todo el ancho.
  */
 export function VerticalMenuDrawer({
   isOpen,
@@ -192,6 +194,34 @@ export function VerticalMenuDrawer({
                 );
               })}
             </ul>
+
+            {/* "Seguinos" al pie del menú en pantallas angostas (Figma mobile · "Menú") */}
+            {isMobile && ACTIVE_SOCIAL_LINKS.length > 0 && (
+              <div className="site-menu-social">
+                <p className="site-menu-social-label" id="site-menu-social-label">
+                  Seguinos
+                </p>
+                <ul className="site-menu-social-list" aria-labelledby="site-menu-social-label">
+                  {ACTIVE_SOCIAL_LINKS.map((social) => (
+                    <li key={social.label}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="site-menu-social-link"
+                        aria-label={`${social.label} del CPCE (abre en una pestaña nueva)`}
+                      >
+                        <span
+                          className="site-menu-social-icon"
+                          aria-hidden="true"
+                          style={{ '--icon': `url(${social.icon})` } as React.CSSProperties}
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {!isMobile && (
               <div className="site-menu-content">

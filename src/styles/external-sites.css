@@ -1,0 +1,96 @@
+/* ================================================================
+   ACCESO A SITIOS EXTERNOS — Figma "CPCE1_Web_Fase3" · Home mobile (390 px)
+   Solo en celulares: título centrado (Lato Black 12/20 en mayúsculas, azul base) y dos
+   tarjetas de 56 px con los logos de DSS y Caja, separadas 16 px.
+   ================================================================ */
+.external-sites {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .external-sites {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px var(--vanguard-gutter) 0;
+    font-family: var(--font-sistema);
+  }
+
+  .external-sites-title {
+    margin: 0;
+    color: var(--cpce-azul-base);
+    font-family: var(--font-sistema);
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 20px;
+    letter-spacing: 0.72px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .external-sites-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .external-sites-list > li {
+    display: flex;
+    min-width: 0;
+  }
+
+  /* Tarjeta: borde gris 100, radio 8, logo centrado */
+  .external-site {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 56px;
+    padding: 0 20px;
+    border: 1px solid var(--neutro-100);
+    border-radius: 8px;
+    background: var(--cpce-blanco);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .external-site:hover {
+    background: var(--neutro-50);
+  }
+
+  .external-site:focus-visible {
+    outline: 2px solid var(--cpce-azul-acento);
+    outline-offset: 2px;
+  }
+
+  .external-site-logo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 30px;
+  }
+
+  /* El logo de DSS (recortado a su dibujo) va algo más bajo para que pese igual que el de Caja */
+  .external-site-logo--dss {
+    height: 26px;
+  }
+
+  .external-site-arrow {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 12px;
+    height: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .external-site {
+    transition: none;
+  }
+}
