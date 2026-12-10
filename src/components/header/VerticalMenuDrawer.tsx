@@ -26,12 +26,12 @@ interface Anchor {
 const MOBILE_QUERY = '(max-width: 1023px)';
 
 /**
- * Menú desplegable según Figma (frames "Menú · …"): un fondo gris cubre toda la pantalla,
- * incluido el encabezado; encima quedan solo el "Botón · Cerrar" (círculo azul con una X, en
- * el lugar del botón de menú) y el panel blanco de 920 px con radio 42 bajo el encabezado,
- * con la lista de secciones a la izquierda (280 px) y el contenido de la sección activa a la
- * derecha (640 px). En pantallas angostas las secciones se despliegan como acordeón y al pie
- * van las redes ("Seguinos"); en celulares el panel cuelga del encabezado a todo el ancho.
+ * Menú desplegable según el prototipo de Figma (frames "Menú · …"): la página no se oscurece;
+ * el "Botón · Cerrar" (círculo azul con una X) reemplaza al botón de menú y el panel blanco de
+ * 920 px con radio 42 flota 20 px debajo del encabezado, con la lista de secciones a la
+ * izquierda (280 px) y el contenido de la sección activa a la derecha (640 px). Un clic afuera
+ * lo cierra. En pantallas angostas las secciones se despliegan como acordeón y al pie van las
+ * redes ("Seguinos"); en celulares el panel cuelga del encabezado a todo el ancho.
  */
 export function VerticalMenuDrawer({
   isOpen,
@@ -159,14 +159,12 @@ export function VerticalMenuDrawer({
           <img src="/images/header/icono-cerrar.svg" alt="" width={24} height={24} />
         </button>
       )}
-      <div className="site-menu-layer" style={{ top }}>
+      <div
+        className="site-menu-layer"
+        style={{ top, '--site-menu-top': `${top}px` } as React.CSSProperties}
+      >
         <div className="vanguard-header-container">
-          <nav
-            id="site-menu"
-            className="site-menu-panel"
-            aria-label="Menú principal"
-            style={{ maxHeight: `calc(100vh - ${top}px - 16px)` }}
-          >
+          <nav id="site-menu" className="site-menu-panel" aria-label="Menú principal">
             <ul className="site-menu-sections">
               {SITE_MENU.map((section, index) => {
                 const isActive = isMobile ? expandedId === section.id : activeId === section.id;

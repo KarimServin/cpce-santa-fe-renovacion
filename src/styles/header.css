@@ -1211,14 +1211,14 @@
   }
 }
 
-/* Fondo gris que cubre toda la pantalla, encabezado incluido (como en Figma), para que el
-   panel blanco se despegue; un clic afuera cierra el menú */
+/* Capa invisible sobre toda la pantalla: un clic afuera cierra el menú. Como en el prototipo
+   de Figma, la página no se oscurece: el encabezado y el contenido siguen a la vista y el
+   panel blanco se despega solo con su sombra */
 .site-menu-backdrop {
   position: fixed;
   inset: 0;
   z-index: 1001;
-  background: rgba(34, 38, 41, 0.45);
-  animation: siteMenuFade 0.2s ease both;
+  background: transparent;
 }
 
 /* "Botón · Cerrar": círculo azul base con la X blanca, exactamente sobre el botón de menú */
@@ -1233,12 +1233,14 @@
   border-radius: 50%;
   background: var(--cpce-azul-base);
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: box-shadow 0.15s ease;
   animation: siteMenuFade 0.2s ease both;
 }
 
+/* El puntero queda sobre este botón al abrir el menú: el hover conserva el azul base del
+   diseño y suma solo un halo suave */
 .site-menu-close:hover {
-  background: var(--cpce-azul-acento);
+  box-shadow: 0 0 0 4px rgba(6, 75, 118, 0.16);
 }
 
 .site-menu-close:focus-visible {
@@ -1252,8 +1254,11 @@
   height: 24px;
 }
 
-/* Capa fija con el mismo contenedor que el encabezado: el panel queda alineado con el menú */
+/* Capa fija con el mismo contenedor que el encabezado: el panel queda alineado con el menú.
+   Arranca en el borde inferior del encabezado (--site-menu-top) y el panel deja 20 px de aire
+   (Figma: encabezado de 168 px y panel en y = 188) */
 .site-menu-layer {
+  --site-menu-gap: 20px;
   position: fixed;
   left: 0;
   right: 0;
@@ -1270,17 +1275,19 @@
   align-items: flex-start;
   width: 920px;
   max-width: 100%;
+  max-height: calc(100vh - var(--site-menu-top, 0px) - var(--site-menu-gap) - 16px);
+  margin-top: var(--site-menu-gap);
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--cpce-blanco);
   border-radius: 42px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  /* Figma: sombra 0 8 12 negro al 12 % */
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.12);
   pointer-events: auto;
   animation: siteMenuIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-menu-backdrop,
   .site-menu-panel {
     animation: none;
   }
@@ -1514,13 +1521,12 @@
   outline-offset: 4px;
 }
 
-/* Celulares (Figma mobile · "Menú"): el panel cuelga del encabezado a todo el ancho, sin
-   bordes redondeados ni fondo gris (el encabezado y la página siguen a la vista). Ítems de
-   44 px; el abierto toma el fondo gris 50 con el texto en azul acento y sus grupos llevan el
-   rótulo en azul base. */
+/* Celulares (Figma mobile · "Menú"): el panel cuelga del encabezado a todo el ancho, pegado
+   a él y sin bordes redondeados. Ítems de 44 px; el abierto toma el fondo gris 50 con el texto
+   en azul acento y sus grupos llevan el rótulo en azul base. */
 @media (max-width: 640px) {
-  .site-menu-backdrop {
-    background: transparent;
+  .site-menu-layer {
+    --site-menu-gap: 0px;
   }
   .site-menu-layer .vanguard-header-container {
     padding: 0;
